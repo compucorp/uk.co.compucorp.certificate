@@ -8,7 +8,7 @@ abstract class CRM_Certificate_Token_AbstractCertificateToken extends AbstractTo
 
   const TOKEN = 'certificate';
 
-  public static function getSubscribedEvents() {
+  public static function getSubscribedEvents(): array {
     return [
       'civi.token.list' => 'registerTokens',
       'civi.token.eval' => 'evaluateTokens',
