@@ -1,3 +1,5 @@
+[![Tests](https://github.com/compucorp/uk.co.compucorp.certificate/actions/workflows/unit-test.yml/badge.svg)](https://github.com/compucorp/uk.co.compucorp.certificate/actions/workflows/unit-test.yml)
+
 # Certificates for CiviCRM
 
 ## Table of contents
@@ -10,6 +12,7 @@
 * [Installation](#installation)
   + [Dependencies](#dependencies)
   + [Installation via git/cli](#installation-via-gitcli)
+* [Running the tests](#running-the-tests)
 ## Overview
 There are different scenarios for which an organization would like to generate proof that an event occurred or a contact in their system has attained a certain status. This could be a contact attending an event, a contact becoming a member of a membership type or a client case has been resolved. In any of these instances, a proof of occurrence would need to be available for the contact and organization administrator in a downloadable format (PDF), this proof of occurrence is referred to as a certificate.
 
@@ -53,9 +56,11 @@ Smarty logic (e.g. `{if}`) in certificate templates follows CiviCRM's `CIVICRM_M
 ## Installation
 ### Dependencies
 
-- PHP 8.0+
-- CiviCRM 5.51+
-- To be able to use this extension for Case entity, you will need to install the [Civicase extension](https://github.com/compucorp/uk.co.compucorp.civicase)
+- PHP 8.0 or later
+- CiviCRM 5.51 or later. The automated tests run on CiviCRM 6.4.1 with PHP 8.3.
+- [CiviCase](https://github.com/compucorp/uk.co.compucorp.civicase), with its own dependencies ([Shoreditch](https://github.com/civicrm/org.civicrm.shoreditch) and [Usermenu](https://github.com/compucorp/uk.co.compucorp.usermenu))
+- [Finance Extras](https://github.com/compucorp/io.compuco.financeextras)
+
 ## Installation via git/cli
 To install the extension on an existing CiviCRM site:
 
@@ -67,10 +72,29 @@ cd sites/default/files/civicrm/ext
 git clone --depth 1 https://github.com/civicrm/org.civicrm.shoreditch.git
 git clone --depth 1 --no-single-branch https://github.com/compucorp/uk.co.compucorp.civicase.git
 git clone --depth 1 https://github.com/compucorp/uk.co.compucorp.usermenu.git
+git clone --depth 1 https://github.com/compucorp/io.compuco.financeextras.git
 cv en shoreditch usermenu civicase
-# Download and enable the extension
 
+# Download and enable the extension
 git clone --depth 1 https://github.com/compucorp/uk.co.compucorp.certificate
 cv en uk.co.compucorp.certificate
 
 ```
+
+## Running the tests
+Both test suites run against an installed CiviCRM site with the extension and its dependencies enabled, and `cv` on the path. Run them from the extension directory.
+
+PHPUnit 9 tests (under `tests/phpunit`) need a separate, empty test database, set as `$GLOBALS['_CV']['TEST_DB_DSN']` in `civicrm.settings.php`:
+
+```bash
+phpunit9
+```
+
+Karma/Jasmine tests (under `ang/test`) need Node from `.nvmrc` and Chrome (set `CHROME_BIN` if Chrome is not on the default path):
+
+```bash
+npm ci
+npx gulp test
+```
+
+The GitHub Actions workflow in `.github/workflows/unit-test.yml` builds such a site (CiviCRM 6.4.1 on `compucorp/php-fpm.civicrm:8.3`, PHP 8.3) and runs both suites on every pull request.
