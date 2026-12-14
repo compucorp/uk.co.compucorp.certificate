@@ -182,8 +182,8 @@ class api_v3_CompuCertificate_GetrelatedcontactcertificatesTest extends BaseHead
     ]);
 
     $returnedMembershipIds = array_column($results['values'], 'membership_id');
-    $this->assertContains($withinWindow['id'], $returnedMembershipIds);
-    $this->assertNotContains($outsideWindow['id'], $returnedMembershipIds);
+    $this->assertContainsEquals($withinWindow['id'], $returnedMembershipIds);
+    $this->assertNotContainsEquals($outsideWindow['id'], $returnedMembershipIds);
   }
 
   public function tearDown(): void {

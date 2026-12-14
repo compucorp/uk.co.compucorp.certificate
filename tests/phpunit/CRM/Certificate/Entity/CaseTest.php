@@ -64,7 +64,7 @@ class CRM_Certificate_Entity_CaseTest extends BaseHeadlessTest {
 
     $this->assertTrue(is_array($statuses));
     $this->assertCount(1, $statuses);
-    $this->assertContains($expectedStatus, $statuses);
+    $this->assertContainsEquals($expectedStatus, $statuses);
   }
 
   /**
@@ -89,7 +89,7 @@ class CRM_Certificate_Entity_CaseTest extends BaseHeadlessTest {
 
     $this->assertTrue(is_array($types));
     $this->assertCount(1, $types);
-    $this->assertContains($expectedType, $types);
+    $this->assertContainsEquals($expectedType, $types);
   }
 
   /**
