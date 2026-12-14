@@ -90,8 +90,8 @@ class CRM_Certificate_Api_Wrapper_CompuCertificateFilterTest extends BaseHeadles
     $allCertificates = $wrapper->getRelationshipCertificates($baseParams);
     $this->assertCount(2, $allCertificates);
     $relatedContacts = array_map('intval', array_column($allCertificates, 'related_contact'));
-    $this->assertContains($this->organisationA['id'], $relatedContacts);
-    $this->assertContains($this->organisationB['id'], $relatedContacts);
+    $this->assertContainsEquals($this->organisationA['id'], $relatedContacts);
+    $this->assertContainsEquals($this->organisationB['id'], $relatedContacts);
 
     $orgACertificates = $wrapper->getRelationshipCertificates($baseParams + ['primary_contact_id' => $this->organisationA['id']]);
     $this->assertCount(1, $orgACertificates);

@@ -330,8 +330,8 @@ class api_v3_CompuCertificate_GetcontactcertificatesTest extends BaseHeadlessTes
     ]);
 
     $returnedMembershipIds = array_column($results['values'], 'membership_id');
-    $this->assertContains($validMembership['id'], $returnedMembershipIds);
-    $this->assertNotContains($staleMembership['id'], $returnedMembershipIds);
+    $this->assertContainsEquals($validMembership['id'], $returnedMembershipIds);
+    $this->assertNotContainsEquals($staleMembership['id'], $returnedMembershipIds);
   }
 
   public function tearDown(): void {
